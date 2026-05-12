@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="section-head">
+    <h1>数据库未连接</h1>
+    <p>应用已经启动，但还没有连上 MySQL。请启动 MySQL，并检查 .env 里的连接信息。</p>
+  </div>
+  <pre class="error-box">{{ error }}</pre>
+  <form method="post" action="/db/retry">
+    <button type="submit">重试连接</button>
+  </form>
+</section>
+{% endblock %}

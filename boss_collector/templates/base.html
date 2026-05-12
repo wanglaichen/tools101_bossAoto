@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or "BOSS 岗位数据助手" }}</title>
+    <link rel="stylesheet" href="/static/app.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">岗位数据</div>
+      <nav>
+        <a href="/">统计</a>
+        <a href="/tasks">采集任务</a>
+        <a href="/jobs">岗位列表</a>
+        <a href="/runs">采集记录</a>
+        <a href="/export/jobs.csv">导出 CSV</a>
+      </nav>
+    </header>
+    <main class="page">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

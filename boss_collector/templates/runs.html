@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="section-head">
+    <h1>采集记录</h1>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>任务</th>
+          <th>开始时间</th>
+          <th>结束时间</th>
+          <th>状态</th>
+          <th>入库</th>
+          <th>新岗位</th>
+          <th>已有岗位快照</th>
+          <th>消息</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for run in runs %}
+        <tr>
+          <td>{{ run.id }}</td>
+          <td>{{ run.task_id }}</td>
+          <td>{{ run.started_at }}</td>
+          <td>{{ run.finished_at or "-" }}</td>
+          <td><span class="badge {{ run.status }}">{{ run.status }}</span></td>
+          <td>{{ run.total_seen }}</td>
+          <td>{{ run.new_jobs }}</td>
+          <td>{{ run.updated_jobs }}</td>
+          <td>{{ run.message }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="empty">暂无采集记录</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

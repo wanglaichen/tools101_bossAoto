@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="summary-grid">
+  <div class="metric">
+    <span>岗位总数</span>
+    <strong>{{ summary.total_jobs }}</strong>
+  </div>
+  <div class="metric">
+    <span>今日新增</span>
+    <strong>{{ summary.new_today }}</strong>
+  </div>
+  <div class="metric">
+    <span>今日出现</span>
+    <strong>{{ summary.seen_today }}</strong>
+  </div>
+  <div class="metric">
+    <span>本周出现</span>
+    <strong>{{ summary.seen_week }}</strong>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <h1>本周刷新统计</h1>
+    <p>按岗位本周被采集到的快照次数排序；如果每天采一次，出现天数可以近似看作本周刷新活跃度。</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>公司</th>
+          <th>岗位</th>
+          <th>薪资</th>
+          <th>地点</th>
+          <th>快照次数</th>
+          <th>出现天数</th>
+          <th>发布时间变化</th>
+          <th>最近出现</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in refresh_rows %}
+        <tr>
+          <td>{{ row.company.name if row.company else "-" }}</td>
+          <td><a href="{{ row.job.job_url }}" target="_blank">{{ row.job.title }}</a></td>
+          <td>{{ row.job.latest_salary_text }}</td>
+          <td>{{ row.job.location }}</td>
+          <td>{{ row.snapshot_count }}</td>
+          <td>{{ row.seen_days }}</td>
+          <td>{{ row.publish_versions }}</td>
+          <td>{{ row.last_seen_this_week }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="empty">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <h1>最近采集</h1>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>开始时间</th>
+          <th>状态</th>
+          <th>入库</th>
+          <th>新岗位</th>
+          <th>已有岗位快照</th>
+          <th>消息</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for run in runs %}
+        <tr>
+          <td>{{ run.started_at }}</td>
+          <td><span class="badge {{ run.status }}">{{ run.status }}</span></td>
+          <td>{{ run.total_seen }}</td>
+          <td>{{ run.new_jobs }}</td>
+          <td>{{ run.updated_jobs }}</td>
+          <td>{{ run.message }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty">暂无采集记录</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

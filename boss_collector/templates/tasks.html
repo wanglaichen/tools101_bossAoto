@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="section-head">
+    <h1>新增采集任务</h1>
+    <p>先在 BOSS 手动搜索并设置筛选条件，再复制当前搜索结果页 URL 到这里。</p>
+  </div>
+  <form class="task-form" method="post" action="/tasks">
+    <label>任务名<input name="name" required placeholder="Java 后端 上海 20-40K"></label>
+    <label>搜索 URL<input name="search_url" required placeholder="https://www.zhipin.com/web/geek/job?..."></label>
+    <label>关键词<input name="keyword" placeholder="Java 后端"></label>
+    <label>地区<input name="city" placeholder="上海"></label>
+    <label>薪资范围<input name="salary_range" placeholder="20-40K"></label>
+    <label>经验<input name="experience" placeholder="3-5年"></label>
+    <label>学历<input name="education" placeholder="本科"></label>
+    <label>采集页数<input type="number" name="max_pages" min="1" max="20" value="{{ default_max_pages }}"></label>
+    <label class="wide">备注<textarea name="notes" rows="3"></textarea></label>
+    <label class="checkbox"><input type="checkbox" name="enabled" value="1" checked>启用</label>
+    <button type="submit">保存任务</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <h1>采集任务</h1>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>任务名</th>
+          <th>关键词</th>
+          <th>地区</th>
+          <th>薪资</th>
+          <th>页数</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td>{{ task.id }}</td>
+          <td>{{ task.name }}</td>
+          <td>{{ task.keyword }}</td>
+          <td>{{ task.city }}</td>
+          <td>{{ task.salary_range }}</td>
+          <td>{{ task.max_pages }}</td>
+          <td>{{ "启用" if task.enabled else "停用" }}</td>
+          <td class="actions">
+            <form method="post" action="/tasks/{{ task.id }}/run"><button type="submit">采集</button></form>
+            <form method="post" action="/tasks/{{ task.id }}/toggle"><button type="submit">{{ "停用" if task.enabled else "启用" }}</button></form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="empty">暂无任务</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
